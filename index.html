@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pratik Simkhada | Web Developer</title>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+<style>
+/* ---------- GLOBAL STYLES ---------- */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f4efe6;
+    color:#222;
+    transition:0.3s ease-in-out;
+}
+
+.dark-mode{
+    background:#1a1a1a;
+    color:#eee;
+}
+
+/* ---------- NAVBAR ---------- */
+header {
+    position: fixed;
+    top:0; left:0;
+    width: 100%;
+    background: #fff;
+    z-index: 1000;
+    padding: 18px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow:0 2px 4px rgba(0,0,0,0.1);
+}
+
+.dark-mode header{
+    background:#111;
+}
+
+.logo{
+    font-size:1.4rem;
+    font-weight:700;
+}
+
+nav ul{
+    display:flex;
+    gap:25px;
+    list-style:none;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:#333;
+    font-size:1rem;
+}
+
+.dark-mode nav ul li a{
+    color:#eee;
+}
+
+.menu-icon{
+    display:none;
+    font-size:1.8rem;
+    cursor:pointer;
+}
+
+@media(max-width:768px){
+    nav ul{
+        position:absolute;
+        top:70px;
+        right:0;
+        background:#fff;
+        flex-direction:column;
+        width:200px;
+        opacity:0;
+        pointer-events:none;
+        transform:translateY(-20px);
+        transition:0.3s;
+        padding:20px;
+    }
+    nav ul.show{
+        opacity:1;
+        pointer-events:auto;
+        transform:translateY(0);
+    }
+    .menu-icon{
+        display:block;
+    }
+}
+
+/* ---------- SECTIONS ---------- */
+section {
+    padding: 120px 50px;
+}
+
+#home{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+#home h1{
+    font-size:3rem;
+    margin-bottom:10px;
+}
+
+#home p{
+    font-size:1.2rem;
+}
+
+/* ---------- ABOUT SECTION ---------- */
+.about-container{
+    display:flex;
+    margin-top:60px;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 4px 12px rgba(0,0,0,0.15);
+}
+
+.about-left{
+    flex:1;
+    background:#f5d7d7;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px;
+}
+
+.about-left img{
+    width:70%;
+    border-radius:20px;
+    object-fit:cover;
+}
+
+.about-right{
+    flex:1;
+    background:#f4efe6;
+    padding:50px;
+}
+
+.about-right h2{
+    font-size:2rem;
+    margin-bottom:10px;
+}
+
+.about-right p{
+    line-height:1.6;
+    margin-top:10px;
+}
+
+/* ---------- PROJECTS ---------- */
+.projects-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+    gap:20px;
+    margin-top:40px;
+}
+
+.project-card{
+    background:#fff;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.dark-mode .project-card{
+    background:#222;
+}
+
+.project-card:hover{
+    transform:translateY(-5px);
+}
+
+.project-card h3{
+    margin-bottom:10px;
+}
+
+/* ---------- CONTACT ---------- */
+#contact p{
+    font-size:1.1rem;
+}
+
+/* ---------- DARK MODE BUTTON ---------- */
+#modeToggle{
+    background:#333;
+    color:#fff;
+    padding:8px 15px;
+    border-radius:8px;
+    cursor:pointer;
+    border:none;
+}
+
+.dark-mode #modeToggle{
+    background:#ddd;
+    color:#111;
+}
+
+/* ---------- FOOTER ---------- */
+footer{
+    background:#e8dfd1;
+    padding:40px 20px;
+    text-align:center;
+    margin-top:50px;
+}
+
+.dark-mode footer{
+    background:#222;
+}
+
+footer .footer-name{
+    font-size:1.5rem;
+    font-weight:600;
+}
+
+.footer-links{
+    margin:15px 0;
+    display:flex;
+    justify-content:center;
+    gap:25px;
+}
+
+.footer-links a{
+    text-decoration:none;
+    color:#333;
+    font-size:1rem;
+}
+
+.dark-mode .footer-links a{
+    color:#eee;
+}
+
+.social-icons{
+    margin-top:15px;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+}
+
+.social-icons a{
+    font-size:1.4rem;
+    text-decoration:none;
+    color:#333;
+    transition:0.3s;
+}
+
+.social-icons a:hover{
+    transform:scale(1.2);
+}
+
+.dark-mode .social-icons a{
+    color:#eee;
+}
+
+footer p{
+    margin-top:20px;
+    font-size:0.9rem;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header style="
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #ffffff;
+    padding: 18px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    z-index: 1000;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+">
+
+    <!-- Logo -->
+    <div class="logo" style="
+        font-size: 1.7rem;
+        font-weight: 700;
+        color: #1f2937;
+        letter-spacing: -0.5px;
+    ">
+        Pratik <span style="color:#3b82f6;">Simkhada</span>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <ul id="navList" style="
+            display: flex;
+            gap: 35px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        ">
+            <li><a href="#home" style="text-decoration:none; color:#1f2937; font-size:1rem; font-weight:500; transition:0.3s;">Home</a></li>
+            <li><a href="#about" style="text-decoration:none; color:#1f2937; font-size:1rem; font-weight:500; transition:0.3s;">About</a></li>
+            <li><a href="#projects" style="text-decoration:none; color:#1f2937; font-size:1rem; font-weight:500; transition:0.3s;">Projects</a></li>
+            <li><a href="#contact" style="text-decoration:none; color:#1f2937; font-size:1rem; font-weight:500; transition:0.3s;">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Menu Icon for Mobile -->
+    <span class="menu-icon" onclick="toggleMenu()" style="
+        font-size: 1.8rem;
+        cursor: pointer;
+        display: none;
+    ">☰</span>
+
+</header>
+
+
+</header>
+
+
+<!-- ================= HERO ================= -->
+<section id="home" style="
+    background-color:#f4efe6;
+    color:#1f2937;
+    padding:130px 20px;
+    text-align:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    gap:25px;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+">
+
+    <h1 style="
+        font-size:3rem;
+        font-weight:700;
+        margin:0;
+        color:#1a1a1a;
+        letter-spacing:-1px;
+    ">
+        Hello, I'm 
+        <span style="color:#3b82f6;">Pratik Simkhada</span>
+    </h1>
+
+    <p style="
+        font-size:1.2rem;
+        max-width:650px;
+        opacity:0.85;
+        line-height:1.7;
+    ">
+        A passionate Web Developer focused on building modern, clean, and user-friendly
+        digital experiences for E-Commerce and business platforms.
+    </p>
+
+    <a href="#projects" style="
+        padding:14px 32px;
+        background:#3b82f6;
+        color:white;
+        text-decoration:none;
+        font-size:1.1rem;
+        font-weight:600;
+        border-radius:40px;
+        transition:0.3s ease;
+        box-shadow:0 4px 12px rgba(59,130,246,0.3);
+    "
+    onmouseover="this.style.background='#2563eb'; this.style.boxShadow='0 6px 18px rgba(37,99,235,0.45)'"
+    onmouseout="this.style.background='#3b82f6'; this.style.boxShadow='0 4px 12px rgba(59,130,246,0.3)'">
+        View My Work
+    </a>
+
+</section>
+
+
+<!-- ================= ABOUT ================= -->
+<section id="about" style="
+    padding:80px 20px;
+    background-color:#f4efe6;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+">
+
+    <h2 style="
+        text-align:center;
+        font-size:2.5rem;
+        font-weight:700;
+        margin-bottom:40px;
+        color:#1f2937;
+    ">
+        About <span style='color:#3b82f6;'>Me</span>
+    </h2>
+
+    <div style="
+        max-width:1100px;
+        margin:0 auto;
+        display:flex;
+        flex-wrap:wrap;
+        gap:40px;
+        align-items:center;
+        justify-content:center;
+        background:rgba(255,255,255,0.45);
+        backdrop-filter:blur(12px);
+        padding:40px;
+        border-radius:20px;
+        box-shadow:0 6px 25px rgba(0,0,0,0.08);
+        border:1px solid rgba(255,255,255,0.5);
+    ">
+
+        <!-- Left Image -->
+        <div style="flex:1 1 300px; text-align:center;">
+            <img src="./assets/boy.png"
+                alt="Profile"
+                style="
+                    width:100%;
+                    max-width:320px;
+                    border-radius:18px;
+                    box-shadow:0 6px 20px rgba(0,0,0,0.15);
+                ">
+        </div>
+
+        <!-- Right Content -->
+        <div style="flex:1 1 400px;">
+            <h3 style="
+                font-size:2rem;
+                font-weight:700;
+                margin-bottom:15px;
+                color:#1f2937;
+            ">I'm Pratik 👋</h3>
+
+            <p style="
+                color:#4b5563;
+                font-size:1.05rem;
+                line-height:1.7;
+                margin-bottom:15px;
+            ">
+                I am a passionate web developer focused on creating modern, responsive, 
+                and user-friendly digital experiences.
+            </p>
+
+            <p style="
+                color:#4b5563;
+                font-size:1.05rem;
+                line-height:1.7;
+                margin-bottom:15px;
+            ">
+                My experience includes improving UI/UX, optimizing online stores, and 
+                enhancing E-Commerce systems to boost performance and usability.
+            </p>
+
+            <p style="
+                color:#4b5563;
+                font-size:1.05rem;
+                line-height:1.7;
+            ">
+                I aim to build clean, functional, and impactful web solutions that help 
+                businesses grow and users enjoy seamless experiences.
+            </p>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- ================= PROJECTS ================= -->
+<section id="projects" style="
+    padding:80px 20px;
+    background-color:#f4efe6;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+">
+    
+    <h2 style="
+        text-align:center;
+        font-size:2.5rem;
+        font-weight:700;
+        color:#1f2937;
+        margin-bottom:15px;
+    ">
+        Featured <span style='color:#3b82f6;'>Projects</span>
+    </h2>
+
+    <p style="
+        text-align:center;
+        max-width:700px;
+        margin:0 auto 50px auto;
+        color:#4b5563;
+        font-size:1.05rem;
+    ">
+        A collection of my best work—clean UI, optimized performance, and modern design.
+    </p>
+
+    <div style="
+        display:grid;
+        grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));
+        gap:35px;
+        max-width:1200px;
+        margin:0 auto;
+    ">
+
+        <!-- Project Card 1 -->
+        <div style="
+            background:rgba(255,255,255,0.45);
+            backdrop-filter:blur(14px);
+            padding:30px;
+            border-radius:18px;
+            box-shadow:0 6px 25px rgba(0,0,0,0.08);
+            transition:0.3s ease;
+            cursor:pointer;
+            border:1px solid rgba(255,255,255,0.5);
+        "
+        onmouseover="this.style.transform='translateY(-10px) scale(1.02)'; this.style.boxShadow='0 12px 30px rgba(0,0,0,0.15)'"
+        onmouseout="this.style.transform='translateY(0) scale(1)'; this.style.boxShadow='0 6px 25px rgba(0,0,0,0.08)'">
+
+            <div style="
+                width:100%;
+                height:160px;
+                background:#dbeafe;
+                border-radius:12px;
+                margin-bottom:20px;
+            "></div>
+
+            <h3 style="font-size:1.4rem; font-weight:600; margin-bottom:8px; color:#1f2937;">
+                E-Commerce UI Redesign
+            </h3>
+            <p style="font-size:0.98rem; color:#4b5563; line-height:1.6;">
+                Clean, modern shopping UI built to boost conversions and user experience.
+            </p>
+        </div>
+
+
+        <!-- Project Card 2 -->
+        <div style="
+            background:rgba(255,255,255,0.45);
+            backdrop-filter:blur(14px);
+            padding:30px;
+            border-radius:18px;
+            box-shadow:0 6px 25px rgba(0,0,0,0.08);
+            transition:0.3s ease;
+            cursor:pointer;
+            border:1px solid rgba(255,255,255,0.5);
+        "
+        onmouseover="this.style.transform='translateY(-10px) scale(1.02)'; this.style.boxShadow='0 12px 30px rgba(0,0,0,0.15)'"
+        onmouseout="this.style.transform='translateY(0) scale(1)'; this.style.boxShadow='0 6px 25px rgba(0,0,000,0.08)'">
+
+            <div style="
+                width:100%;
+                height:160px;
+                background:#fee2e2;
+                border-radius:12px;
+                margin-bottom:20px;
+            "></div>
+
+            <h3 style="font-size:1.4rem; font-weight:600; margin-bottom:8px; color:#1f2937;">
+                Portfolio Website
+            </h3>
+            <p style="font-size:0.98rem; color:#4b5563; line-height:1.6;">
+                Fully responsive personal website built using pure HTML, CSS & JavaScript.
+            </p>
+        </div>
+
+
+        <!-- Project Card 3 -->
+        <div style="
+            background:rgba(255,255,255,0.45);
+            backdrop-filter:blur(14px);
+            padding:30px;
+            border-radius:18px;
+            box-shadow:0 6px 25px rgba(0,0,0,0.08);
+            transition:0.3s ease;
+            cursor:pointer;
+            border:1px solid rgba(255,255,255,0.5);
+        "
+        onmouseover="this.style.transform='translateY(-10px) scale(1.02)'; this.style.boxShadow='0 12px 30px rgba(0,0,0,0.15)'"
+        onmouseout="this.style.transform='translateY(0) scale(1)'; this.style.boxShadow='0 6px 25px rgba(0,0,0,0.08)'">
+
+            <div style="
+                width:100%;
+                height:160px;
+                background:#dcfce7;
+                border-radius:12px;
+                margin-bottom:20px;
+            "></div>
+
+            <h3 style="font-size:1.4rem; font-weight:600; margin-bottom:8px; color:#1f2937;">
+                Student Finder System
+            </h3>
+            <p style="font-size:0.98rem; color:#4b5563; line-height:1.6;">
+                Smart system that recommends the best colleges based on goals and interests.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" style="
+    padding:60px 20px;
+    background-color:#f4efe6;
+    color:#1f2937;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin-bottom:0;
+">
+    <h2 style="text-align:center; font-size:2.4rem; margin-bottom:10px; font-weight:700;">
+        Get In <span style="color:#3b82f6;">Touch</span>
+    </h2>
+    <p style="text-align:center; margin-bottom:50px; font-size:1rem; opacity:0.8;">
+        Let's collaborate on your next project or discuss opportunities
+    </p>
+
+    <div style="
+        display:flex;
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:40px;
+        max-width:1000px;
+        margin:0 auto;
+    ">
+        
+        <!-- Contact Info -->
+        <div style="flex:1 1 300px; min-width:280px;">
+            <h3 style="margin-bottom:20px; font-size:1.3rem; font-weight:600;">Let's Connect</h3>
+            <p style="margin-bottom:20px; line-height:1.6;">
+                I'm always interested in new opportunities and exciting projects. 
+                Whether you have a question or just want to say hi — feel free to reach out!
+            </p>
+
+            <!-- Email -->
+            <div style="
+                margin-bottom:15px;
+                background:#ffffff;
+                padding:15px;
+                border-radius:10px;
+                display:flex;
+                align-items:center;
+                box-shadow:0 2px 6px rgba(0,0,0,0.05);
+            ">
+                <span class="material-icons" style="font-size:1.5rem; margin-right:12px; color:#3b82f6;">
+                    email
+                </span>
+                <span style="font-size:1rem;">simkhadapratik272@gmail.com</span>
+            </div>
+
+            <!-- Phone -->
+            <div style="
+                margin-bottom:15px;
+                background:#ffffff;
+                padding:15px;
+                border-radius:10px;
+                display:flex;
+                align-items:center;
+                box-shadow:0 2px 6px rgba(0,0,0,0.05);
+            ">
+                <span class="material-icons" style="font-size:1.5rem; margin-right:12px; color:#3b82f6;">
+                    phone_android
+                </span>
+                <span style="font-size:1rem;">98XXXXXXXX</span>
+            </div>
+
+            <!-- Location -->
+            <div style="
+                margin-bottom:15px;
+                background:#ffffff;
+                padding:15px;
+                border-radius:10px;
+                display:flex;
+                align-items:center;
+                box-shadow:0 2px 6px rgba(0,0,0,0.05);
+            ">
+                <span class="material-icons" style="font-size:1.5rem; margin-right:12px; color:#3b82f6;">
+                    location_on
+                </span>
+                <span style="font-size:1rem;">New Baneshwar, Kathmandu</span>
+            </div>
+
+        </div>
+
+        <!-- Contact Form -->
+        <div style="
+            flex:1 1 300px;
+            min-width:280px;
+            background:#ffffff;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0 4px 12px rgba(0,0,0,0.08);
+        ">
+            <h3 style="margin-bottom:20px; font-size:1.3rem; font-weight:600;">Send Message</h3>
+            <form>
+                <input type="text" placeholder="Full Name" style="
+                    width:100%; padding:12px; margin-bottom:15px;
+                    border-radius:6px; border:1px solid #d1d5db; font-size:1rem;">
+                
+                <input type="email" placeholder="Email Address" style="
+                    width:100%; padding:12px; margin-bottom:15px;
+                    border-radius:6px; border:1px solid #d1d5db; font-size:1rem;">
+                
+                <textarea placeholder="Tell me about your project..." style="
+                    width:100%; padding:12px; margin-bottom:15px;
+                    border-radius:6px; border:1px solid #d1d5db; min-height:120px; font-size:1rem;"></textarea>
+                
+                <button type="submit" style="
+                    width:100%; padding:14px;
+                    background:linear-gradient(90deg,#3b82f6,#06b6d4);
+                    border:none;
+                    border-radius:6px;
+                    color:white;
+                    font-weight:600;
+                    cursor:pointer;
+                    font-size:1rem;
+                ">
+                    Send Message
+                </button>
+            </form>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Google Icons -->
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+
+
+
+<!-- ================= FOOTER ================= -->
+<footer style="background-color:#0d1117;color:#c9d1d9;padding:50px 20px;font-family:Arial,sans-serif;">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;max-width:1200px;margin:0 auto;">
+
+    <!-- Name & Description -->
+    <div style="flex:1 1 250px;margin-bottom:20px;">
+      <div style="font-size:1.5rem;font-weight:bold;color:#58a6ff;margin-bottom:10px;">Pratik Simkhada</div>
+      <p style="color:#8b949e;">Web Developer with experience in E-Commerce</p>
+    </div>
+
+    <!-- Quick Links -->
+    <div style="flex:1 1 150px;margin-bottom:20px;">
+      <div style="font-weight:bold;margin-bottom:10px;">Quick Links</div>
+      <div style="display:flex;flex-direction:column;gap:5px;">
+        <a href="#home" style="color:#c9d1d9;text-decoration:none;">Home</a>
+        <a href="#about" style="color:#c9d1d9;text-decoration:none;">About</a>
+        <a href="#projects" style="color:#c9d1d9;text-decoration:none;">Projects</a>
+        <a href="#contact" style="color:#c9d1d9;text-decoration:none;">Contact</a>
+      </div>
+    </div>
+
+    <!-- Get In Touch -->
+    <div style="flex:1 1 200px;margin-bottom:20px;">
+      <div style="font-weight:bold;margin-bottom:10px;">Get In Touch</div>
+      <div style="display:flex;flex-direction:column;gap:5px;color:#8b949e;">
+        <span>pratik.email@example.com</span>
+        <span>+977 9800000000</span>
+        <span>Kathmandu, Nepal</span>
+      </div>
+      <div style="margin-top:15px;display:flex;gap:15px;">
+        <!-- LinkedIn -->
+        <a href="https://www.linkedin.com/" target="_blank" style="color:#c9d1d9;transition:color 0.3s;">
+          <svg height="24" width="24" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M19 0h-14c-2.76 0-5 2.24-5 5v14c0 2.76 2.24 5 5 5h14c2.76 
+                     0 5-2.24 5-5v-14c0-2.76-2.24-5-5-5zm-11 19h-3v-10h3v10zm-1.5-11.25
+                     c-.966 0-1.75-.784-1.75-1.75s.784-1.75 1.75-1.75 
+                     1.75.784 1.75 1.75-.784 1.75-1.75 1.75zm13.5 11.25h-3v-5.5c0-1.379-1.121-2.5-2.5-2.5s-2.5 
+                     1.121-2.5 2.5v5.5h-3v-10h3v1.396c.827-1.229 2.549-1.396 3.5 0v-1.396h3v10z"/>
+          </svg>
+        </a>
+        <!-- GitHub -->
+        <a href="https://github.com/" target="_blank" style="color:#c9d1d9;transition:color 0.3s;">
+          <svg height="24" width="24" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 .5c-6.627 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 
+                     11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.744.083-.729.083-.729 
+                     1.205.084 1.838 1.236 1.838 1.236 1.07 1.834 2.809 1.304 3.495.997.108-.775.418-1.305.762-1.604-2.665-.305-5.466-1.334-5.466-5.933 
+                     0-1.31.468-2.381 1.236-3.221-.124-.303-.536-1.527.117-3.176 
+                     0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 
+                     3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.655 1.649.243 2.873.12 3.176.77.84 
+                     1.235 1.911 1.235 3.221 0 4.609-2.803 5.625-5.475 5.921.43.37.823 1.096.823 2.209 
+                     0 1.595-.014 2.882-.014 3.273 0 .321.216.694.825.576 4.765-1.588 8.199-6.084 
+                     8.199-11.386 0-6.627-5.373-12-12-12z"/>
+          </svg>
+        </a>
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/" target="_blank" style="color:#c9d1d9;transition:color 0.3s;">
+          <svg height="24" width="24" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 
+                     1.366.062 2.633.35 3.608 1.325.975.975 1.263 2.242 
+                     1.325 3.608.058 1.266.069 1.645.069 4.85s-.012 3.584-.07 
+                     4.85c-.062 1.366-.35 2.633-1.325 3.608-.975.975-2.242 
+                     1.263-3.608 1.325-1.266.058-1.645.069-4.85.069s-3.584-.012-4.85-.07c-1.366-.062-2.633-.35-3.608-1.325-.975-.975-1.263-2.242-1.325-3.608-.058-1.266-.069-1.645-.069-4.85s.012-3.584.07-4.85c.062-1.366.35-2.633 1.325-3.608.975-.975 2.242-1.263 3.608-1.325 1.266-.058 1.645-.069 4.85-.069zm0-2.163c-3.259 
+                     0-3.667.012-4.947.071-1.581.073-2.987.386-4.074 
+                     1.473-1.087 1.087-1.4 2.493-1.473 4.074-.059 1.28-.071 
+                     1.688-.071 4.947s.012 3.667.071 4.947c.073 1.581.386 2.987 
+                     1.473 4.074 1.087 1.087 2.493 1.4 4.074 1.473 1.28.059 
+                     1.688.071 4.947.071s3.667-.012 4.947-.071c1.581-.073 
+                     2.987-.386 4.074-1.473 1.087-1.087 1.4-2.493 1.473-4.074.059-1.28.071-1.688.071-4.947s-.012-3.667-.071-4.947c-.073-1.581-.386-2.987-1.473-4.074-1.087-1.087-2.493-1.4-4.074-1.473-1.28-.059-1.688-.071-4.947-.071zm0 5.838c-3.403 
+                     0-6.162 2.759-6.162 6.162s2.759 6.162 6.162 
+                     6.162 6.162-2.759 6.162-6.162-2.759-6.162-6.162-6.162zm0 
+                     10.162c-2.209 0-4-1.791-4-4s1.791-4 4-4 
+                     4 1.791 4 4-1.791 4-4 4zm6.406-11.845c0 .796-.646 
+                     1.442-1.442 1.442s-1.442-.646-1.442-1.442.646-1.442 
+                     1.442-1.442 1.442.646 1.442 1.442z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:40px;font-size:0.9rem;color:#8b949e;">
+    © 2025 Pratik Simkhada. Made with ❤️ and lots of coffee
+  </div>
+</footer>
+
+<!-- ================= JAVASCRIPT ================= -->
+<script>
+function toggleMenu() {
+    document.getElementById("navList").classList.toggle("show");
+}
+
+function toggleMode(){
+    document.body.classList.toggle("dark-mode");
+    const btn = document.getElementById("modeToggle");
+    btn.textContent = document.body.classList.contains("dark-mode") 
+        ? "Light Mode" 
+        : "Dark Mode";
+}
+</script>
+
+</body>
+</html>
